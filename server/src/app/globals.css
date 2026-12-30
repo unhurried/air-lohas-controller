@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --page: #eceef0;
+  --surface: #ffffff;
+  --soft: #eef0f2;
+  --text: #1c232b;
+  --sub: #5a6470;
+  --line: #e3e6e9;
+  --danger: oklch(0.52 0.17 27);
+  --on-mode: #ffffff;
+}
+
+/* 運転モードの色。温度の枠の中だけで使う */
+[data-mode="-"] {
+  --mode: oklch(0.88 0.008 250);
+  --mode-ink: oklch(0.28 0.012 250);
+  --mode-solid: oklch(0.45 0.015 250);
+}
+[data-mode="auto-save"] {
+  --mode: oklch(0.88 0.07 155);
+  --mode-ink: oklch(0.27 0.05 160);
+  --mode-solid: oklch(0.48 0.095 158);
+}
+[data-mode="heat"] {
+  --mode: oklch(0.87 0.085 62);
+  --mode-ink: oklch(0.28 0.06 45);
+  --mode-solid: oklch(0.53 0.14 42);
+}
+[data-mode="cool"] {
+  --mode: oklch(0.87 0.065 235);
+  --mode-ink: oklch(0.27 0.05 250);
+  --mode-solid: oklch(0.5 0.12 245);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101316;
+    --surface: #1b2025;
+    --soft: #2a3138;
+    --text: #e9edf0;
+    --sub: #a0abb6;
+    --line: #2b3239;
+    --danger: oklch(0.76 0.12 27);
+    --on-mode: #14181c;
+  }
+
+  [data-mode="-"] {
+    --mode: oklch(0.27 0.008 250);
+    --mode-ink: oklch(0.92 0.005 250);
+    --mode-solid: oklch(0.74 0.012 250);
+  }
+  [data-mode="auto-save"] {
+    --mode: oklch(0.31 0.045 158);
+    --mode-ink: oklch(0.94 0.03 155);
+    --mode-solid: oklch(0.78 0.09 155);
+  }
+  [data-mode="heat"] {
+    --mode: oklch(0.32 0.065 48);
+    --mode-ink: oklch(0.94 0.03 62);
+    --mode-solid: oklch(0.79 0.11 58);
+  }
+  [data-mode="cool"] {
+    --mode: oklch(0.31 0.055 245);
+    --mode-ink: oklch(0.94 0.02 235);
+    --mode-solid: oklch(0.78 0.09 235);
+  }
+}
+
+@theme inline {
+  /* 温度と部屋の一覧を左右に並べる幅 */
+  --breakpoint-pc: 860px;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-text: var(--text);
+  --color-sub: var(--sub);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --color-mode: var(--mode);
+  --color-mode-ink: var(--mode-ink);
+  --color-mode-solid: var(--mode-solid);
+  --color-on-mode: var(--on-mode);
+  --font-sans:
+    var(--font-geist-sans), "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP",
+    sans-serif;
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  font-family:
+    var(--font-geist-sans), "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+button {
+  cursor: pointer;
+  /* −/+ を続けて押したときに画面が拡大されないようにする */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}
